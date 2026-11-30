@@ -139,3 +139,11 @@ export interface CreatePipelineStagePayload {
   isAssessment: boolean;
   automations: StageAutomation[];
 }
+export interface EditPipelineStagePayload {
+  name?: string;
+  description?: string;
+  accent?: string;
+  category?: string;
+  isAssessment?: boolean;
+  automations?: StageAutomation[];
+}

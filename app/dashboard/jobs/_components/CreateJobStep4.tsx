@@ -64,22 +64,37 @@ export default function CreateJobStep4() {
   if (isgettingJob || !jobData) {
     return <PageLoader />;
   }
-  const automations = jobData.stages.flatMap((stage, stageIndex) =>
-    stage.automations.map((automation, i) => (
-      <div
-        className="flex items-center gap-1"
-        key={`${stage.id ?? stageIndex}-${automation.label ?? i}`}
-      >
-        <Bot className="text-primary size-4" />
-        <div className="flex-1 text-xs">{automation.label}</div>
-        <div className="">
-          <TaskStatusPill
-            status={automation.isEnabled ? "enabled" : "disabled"}
-          />
-        </div>
-      </div>
-    ))
+  const activeAutomations = jobData.stages.flatMap((stage, i) =>
+    stage.automations.filter((i) => i.isEnabled)
   );
+  const automations = activeAutomations.map((automation, i) => (
+    <div className="flex items-center gap-1" key={`${automation.label}-${i}`}>
+      <Bot className="text-primary size-4" />
+      <div className="flex-1 text-xs">{automation.label}</div>
+      <div className="">
+        <TaskStatusPill
+          status={automation.isEnabled ? "enabled" : "disabled"}
+        />
+      </div>
+    </div>
+  ));
+
+  // const automations = jobData.stages.flatMap((stage, stageIndex) =>
+  //   stage.automations.map((automation, i) => (
+  //     <div
+  //       className="flex items-center gap-1"
+  //       key={`${stage.id ?? stageIndex}-${automation.label ?? i}`}
+  //     >
+  //       <Bot className="text-primary size-4" />
+  //       <div className="flex-1 text-xs">{automation.label}</div>
+  //       <div className="">
+  //         <TaskStatusPill
+  //           status={automation.isEnabled ? "enabled" : "disabled"}
+  //         />
+  //       </div>
+  //     </div>
+  //   ))
+  // );
   function publish(values: typeof initialValues) {
     patchJob(values, {
       onSuccess() {

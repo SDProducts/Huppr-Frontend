@@ -8,7 +8,6 @@ import {
   FishingHook,
   Mail,
   Sparkles,
-  X,
 } from "lucide-react";
 
 // import Button from "@/components/ui/CustomButton";
@@ -259,7 +258,11 @@ export default function AutomationToggle({
             {allEnabled ? "All automations enabled" : "Manage all automations"}
           </p>
 
-          <Button variant={"ghost"} onClick={() => toggleAll(!allEnabled)}>
+          <Button
+            variant={"ghost"}
+            className={cn("py-3.5 text-sm px-4")}
+            onClick={() => toggleAll(!allEnabled)}
+          >
             <span>{allEnabled ? "Disable" : "Enable"} All</span>
           </Button>
         </div>
@@ -301,14 +304,14 @@ export default function AutomationToggle({
                         aria-label={`Must have rule ${index + 1}`}
                       />
 
-                      <button
+                      {/* <button
                         type="button"
                         onClick={() => remove(index)}
                         aria-label={`Remove requirement ${index + 1}`}
                         className="rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-200 hover:text-slate-700"
                       >
                         <X className="size-4" />
-                      </button>
+                      </button> */}
                     </div>
                   </div>
                 </div>

@@ -68,3 +68,20 @@ export function Loader({
     </>
   );
 }
+interface InlineLoaderProps {
+  className?: string;
+  text?: string;
+}
+export function InLineLoader({
+  className,
+  text = "Loading",
+}: InlineLoaderProps) {
+  return (
+    <div
+      className={cn("flex items-center gap-2 text-primary-heading", className)}
+    >
+      <Loader className="size-3" />
+      <div className="animate-pulse">{text}</div>
+    </div>
+  );
+}

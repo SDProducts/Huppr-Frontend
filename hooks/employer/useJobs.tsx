@@ -2,6 +2,7 @@ import api from "@/lib/axios.config";
 import {
   CreateJobPayload,
   CreatePipelineStagePayload,
+  EditPipelineStagePayload,
 } from "@/types/create_job_payload";
 import { JobListResponse, JobsDashboardResponse } from "@/types/job";
 import {
@@ -233,6 +234,58 @@ export const useCreatePipelineStage = (jobId: string) => {
       toast.success("Created new pipeline stage");
     },
     onError: (error: AxiosError<ApiError>) => {
+      // Check if this is an Axios error with response data
+      console.log(error);
+      if (error.response) {
+        const errorData = error.response.data;
+        if (errorData.message) {
+          const messages = errorData.message;
+          if (typeof messages === "string") {
+            toast.error(messages);
+          } else {
+            for (let index = 0; index < messages.length; index++) {
+              const errorMsg = messages[index];
+              toast.error(errorMsg);
+            }
+          }
+        }
+      } else {
+        toast.error("Failed");
+      }
+    },
+  });
+};
+interface EditPipelineStageParams {
+  jobId: string;
+  stageId: string;
+}
+export const useEditPipelineStage = (params: EditPipelineStageParams) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (payload: EditPipelineStagePayload) => {
+      toast.loading("Saving changes...", { id: "loading" });
+      const response = await api.patch(
+        `/employer/jobs/${params.jobId}/stages/${params.stageId}`,
+        payload
+      );
+      return response.data;
+    },
+    onSuccess: () => {
+      // Refetch relevant data if needed
+      queryClient.invalidateQueries({
+        queryKey: ["job"],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["jobs"],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["jobs-pipeline"],
+      });
+      toast.dismiss("loading");
+      toast.success("Saved changes");
+    },
+    onError: (error: AxiosError<ApiError>) => {
+      toast.dismiss("loading");
       // Check if this is an Axios error with response data
       console.log(error);
       if (error.response) {

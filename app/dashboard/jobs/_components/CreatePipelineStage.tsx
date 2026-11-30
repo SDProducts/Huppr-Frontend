@@ -2,6 +2,7 @@ import AutomationToggle from "@/app/dashboard/jobs/_components/AutomationToggle"
 import ColorInput from "@/components/form/ColorInput";
 import Input from "@/components/form/Input";
 import SearchableSelect from "@/components/form/SearchableSelect";
+import { InLineLoader } from "@/components/global/PageLoader";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { useModal } from "@/context/modal.state";
@@ -15,7 +16,7 @@ import {
   StageAutomation,
 } from "@/types/create_job_payload";
 import { Form, Formik } from "formik";
-import { Bot, Check, Loader2 } from "lucide-react";
+import { Bot, CheckCircle2, Loader2 } from "lucide-react";
 interface Props {
   jobId: string;
 }
@@ -64,6 +65,7 @@ export default function CreatePipelineStage({ jobId }: Props) {
       <Formik
         initialValues={initialValues}
         validateOnMount
+        enableReinitialize
         onSubmit={handleSubmit}
       >
         {({ values }) => {
@@ -127,7 +129,16 @@ export default function CreatePipelineStage({ jobId }: Props) {
                       </p>
                     </div>
                   </div>
-                  <AutomationToggle name="automations" />
+                  {isgettingAutomations ? (
+                    <div className="border rounded-lg p-10 border-slate-200 flex justify-center items-center">
+                      <InLineLoader
+                        text="Getting Available automations"
+                        className="text-bold"
+                      />
+                    </div>
+                  ) : (
+                    <AutomationToggle name="automations" />
+                  )}
                 </div>
               </div>
               <div className="flex justify-between items-center">
@@ -141,7 +152,7 @@ export default function CreatePipelineStage({ jobId }: Props) {
                 <Button className={cn("px-6 py-5")} type="submit">
                   <span>{isPending ? "Creating..." : "Create Stage"}</span>
                   {!isPending ? (
-                    <Check />
+                    <CheckCircle2 />
                   ) : (
                     <Loader2 className="animate-spin" />
                   )}

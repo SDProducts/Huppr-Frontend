@@ -1,6 +1,5 @@
 "use client";
 import ActivityEmptyState from "@/components/EmptyState";
-import AssessmentSetupField from "@/components/form/AssessmentSetupField";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Button from "@/components/ui/CustomButton";
 import { Progress } from "@/components/ui/progress";
@@ -11,7 +10,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Bookmark,
-  ClipboardCheck,
   LineChart,
   MoreVertical,
   Plus,
@@ -41,10 +39,8 @@ import {
 } from "@dnd-kit/sortable";
 
 import CreatePipelineStage from "@/app/dashboard/jobs/_components/CreatePipelineStage";
+import EditPipelineStage from "@/app/dashboard/jobs/_components/EditPipelineStage";
 import { SortableStageCard } from "@/app/dashboard/jobs/_components/SortableStageCard";
-import StageAutomationToggle from "@/app/dashboard/jobs/_components/StageAutomationToggle";
-import ColorInput from "@/components/form/ColorInput";
-import Input from "@/components/form/Input";
 import ConfirmDelete from "@/components/global/ConfirmDelete";
 import { PageLoader } from "@/components/global/PageLoader";
 import { useModal } from "@/context/modal.state";
@@ -145,6 +141,42 @@ const CreateJobStep3 = () => {
     });
     setactiveStage("Screening");
   }
+  function handleStageSelect(params: string) {
+    setactiveStage(params);
+    const stage = jobStages.find((i) => i.name === params);
+    if (stage) {
+      modal.open({
+        content: <EditPipelineStage stage={stage} jobId={job.id} />,
+        size: "sm:w-3xl",
+        header: (
+          <div className="flex items-center gap-2">
+            <div className="size-12 flex justify-center items-center bg-primary/5 text-primary rounded-lg">
+              <SlidersHorizontal className="size-6" />
+            </div>
+            <div className="">
+              <div className="flex items-center justify-between gap-7">
+                <h2 className="text-2xl font-extrabold flex-1">
+                  Edit {stage.name} Stage
+                </h2>
+                <div
+                  onClick={() => handleStageDelete(stage.id)}
+                  className="flex items-center gap-1 text-xs cursor-pointer group text-red-500"
+                >
+                  <div className="size-6 flex justify-center items-center  bg-red-100 rounded-sm">
+                    <Trash2 className="size-4 text-red-500" />
+                  </div>
+                  <span className="hidden group-hover:block">Delete</span>
+                </div>
+              </div>
+              <p className="text-sm">
+                Define the foundation for this new position.
+              </p>
+            </div>
+          </div>
+        ),
+      });
+    }
+  }
   return (
     <div>
       <Formik
@@ -238,7 +270,7 @@ const CreateJobStep3 = () => {
                               stage={stage}
                               index={index}
                               activeStage={activeStage}
-                              onSelect={() => setactiveStage(stage.name)}
+                              onSelect={() => handleStageSelect(stage.name)}
                             />
                           ))}
                         </SortableContext>
@@ -247,8 +279,8 @@ const CreateJobStep3 = () => {
                     <div className="w-10 h-full bg-linear-to-l from-white via-white to-transparent z-10 absolute right-0" />
                   </div>
                 </div>
-                <div className="grid sm:grid-cols-[2fr_1fr] gap-4">
-                  <div className="space-y-4 ">
+                <div className="grid gap-4">
+                  {/* <div className="space-y-4 ">
                     <div className="bg-white rounded-2xl p-6">
                       {values.stages.map((stage, index) => {
                         if (activeStage === stage.name) {
@@ -349,7 +381,7 @@ const CreateJobStep3 = () => {
                         return null;
                       })}
                     </div>
-                  </div>
+                  </div> */}
                   <div className="space-y-4">
                     <div className="bg-white p-4 rounded-xl">
                       <div className="">
@@ -395,7 +427,7 @@ const CreateJobStep3 = () => {
                         ))}
                       </div>
                     </div>
-                    <div className="bg-white p-4 rounded-xl space-y-6">
+                    <div className="bg-white p-4 rounded-xl space-y-6 hidden">
                       <div className="">
                         <div className="flex justify-between">
                           <div className="flex gap-1 items-center">

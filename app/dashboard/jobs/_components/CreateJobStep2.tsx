@@ -81,13 +81,13 @@ const CreateJobStep2 = () => {
         {({ isValid }) => {
           return (
             <Form className="space-y-6">
-              <div className="grid sm:grid-cols-[2fr_1fr] gap-4">
+              <div className="grid gap-4">
                 <div className="space-y-4">
                   <RoleRequirementsField name="qualifications" />
                   <SkillsAssessmentField name="skills" />
                   <ScreeningQuestionsField name="screeningQuestions" />
                 </div>
-                <div className="">
+                <div className="hidden">
                   <div className="bg-white p-4 rounded-xl">
                     <div className="space-y-1">
                       <div className="flex justify-between items-start">
