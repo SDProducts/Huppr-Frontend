@@ -36,7 +36,12 @@ export default function SideNavBar() {
             >
               {c.label}
             </div>
-            <p className={cn("text-xs leading-[1.1] text-slate-400")}>
+            <p
+              className={cn(
+                "text-xs leading-[1.1] text-slate-400",
+                pathname === c.path && "text-primary/70"
+              )}
+            >
               {c.description}
             </p>
           </div>
