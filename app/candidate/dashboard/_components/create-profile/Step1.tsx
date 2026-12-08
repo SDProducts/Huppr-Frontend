@@ -29,7 +29,8 @@ export default function Step1() {
     profilePicture: undefined,
   };
   function handleSave(params: typeof formData) {
-    saveChanges(params, {
+    const { cv, profilePicture, ...rest } = params;
+    saveChanges(rest, {
       onSuccess() {
         modalServices.setUpProfileStep2();
       },
