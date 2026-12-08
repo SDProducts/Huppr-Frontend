@@ -1,4 +1,6 @@
+"use client";
 import Logo from "@/assets/huppr_logo2.png";
+import { PageLoader } from "@/components/global/PageLoader";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -6,14 +8,23 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
+import { useGetMyProfile } from "@/hooks/job seeker/useJobs";
 import { cn, getInitials } from "@/lib/utils";
 import { FileText, MessageCircleMore, Settings, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Header() {
+  const { data, isLoading } = useGetMyProfile();
+  function render() {
+    if (isLoading) {
+      return <PageLoader text="Getting Profile" />;
+    }
+    return null;
+  }
   return (
     <header className="w-full py-3">
+      {render()}
       <div className="flex items-center justify-between">
         <div className="relative">
           <Image src={Logo} alt="huppr" className="w-auto h-10" />

@@ -22,7 +22,7 @@ interface ModalState {
   // setTitle: (title: string) => void;
   goBack: () => void;
   open: (content: StateModalContent) => void;
-  openStrong: (content: ReactNode) => void;
+  openStrong: (content: StateModalContent) => void;
   openTransModal: (content: ReactNode) => void;
   close: () => void;
 }
@@ -1003,4 +1003,126 @@ interface SettingItem {
   description: string;
   className: ClassNameValue;
   component: JSX;
+}
+
+interface CandidateProfile {
+  data: {
+    firstName: string;
+    lastName: string;
+    phone: string;
+    location: string;
+    headline: string;
+    summary: string;
+    preferredTitles: string[];
+    experience: CandidateExperienceForPatchMyProfilePayload[];
+    education: CandidateEducationForPatchMyProfilePayload[];
+    skills: SkillForPatchMyProfilePayload[];
+    certifications: CertificationForPatchMyProfilePayload[];
+    languages?: SkillForPatchMyProfilePayload[];
+    preferences?: {
+      employmentTypes: string[];
+      workArrangements: string[];
+      availability: string;
+      willingToRelocate: boolean;
+      locations: string[];
+      salaryMin: number;
+      salaryMax: number;
+      currency: "NGN" | "USD" | string;
+    };
+    links?: {
+      linkedin: string;
+      github: string;
+      website: string;
+      portfolio: string;
+    };
+  };
+  createdAt: string;
+  updatedAt: string;
+  readyToApply: boolean;
+  missingFields: string[];
+  progressPercent: number;
+  sections: {
+    personal: boolean;
+    summary: boolean;
+    preferredTitles: boolean;
+    experience: boolean;
+    education: boolean;
+    skills: boolean;
+    certifications: boolean;
+    languages: boolean;
+    preferences: boolean;
+    links: boolean;
+    cv: boolean;
+  };
+}
+interface CandidateExperienceForPatchMyProfilePayload {
+  id?: string;
+  jobTitle: string;
+  company: string;
+  location: string;
+  employmentType: string;
+  description: string;
+  startDate: string;
+  endDate?: string;
+  current: boolean;
+}
+interface CandidateEducationForPatchMyProfilePayload {
+  institution: string;
+  degree: string;
+  fieldOfStudy: string;
+  grade: string;
+  startDate: string;
+  endDate: string;
+}
+type SkillProficiency =
+  | "beginner"
+  | "intermediate"
+  | "advanced"
+  | "expert"
+  | string
+  | null;
+
+interface SkillForPatchMyProfilePayload {
+  name: string;
+  proficiency: SkillProficiency;
+}
+interface CertificationForPatchMyProfilePayload {
+  name: string;
+  issuer: string;
+  credentialId: string;
+  credentialUrl: string;
+  issueDate: string;
+  expiryDate: string;
+}
+
+interface PatchMyProfilePayload {
+  firstName?: string;
+  lastName?: string;
+  phone?: string;
+  location?: string;
+  headline?: string;
+  summary?: string;
+  preferredTitles?: string[];
+  experience?: CandidateExperienceForPatchMyProfilePayload[];
+  education?: CandidateEducationForPatchMyProfilePayload[];
+  skills?: SkillForPatchMyProfilePayload[];
+  certifications?: CertificationForPatchMyProfilePayload[];
+  languages?: SkillForPatchMyProfilePayload[];
+  preferences?: {
+    employmentTypes: string[];
+    workArrangements: string[];
+    availability: string;
+    willingToRelocate: boolean;
+    locations: string[];
+    salaryMin: number;
+    salaryMax: number;
+    currency: "NGN" | "USD" | string;
+  };
+  links?: {
+    linkedin: string;
+    github: string;
+    website: string;
+    portfolio: string;
+  };
+  completed?: boolean;
 }

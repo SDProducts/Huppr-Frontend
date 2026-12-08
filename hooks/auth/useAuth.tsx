@@ -72,7 +72,7 @@ export const useLogin = () => {
         }
         if (data.user.user_metadata.role === "job_seeker") {
           toast.success("Login successfully");
-          router.push("/jobs");
+          router.push("/candidate/dashboard");
         }
       } else {
         toast.success("Please verify your email");
@@ -249,7 +249,7 @@ export const useConfirmOTP = () => {
         }
       } else if (data.user.user_metadata.role === "job_seeker") {
         toast.success("Login successfully");
-        router.push("/jobs");
+        router.push("/candidate/dashboard");
       }
     },
     onError: (error: AxiosError<LoginError>) => {

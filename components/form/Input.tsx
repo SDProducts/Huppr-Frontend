@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
+import { cn } from "@/lib/utils";
 import { ErrorMessage, Field, useField } from "formik";
 import { Info } from "lucide-react";
 import React, { useEffect, useState } from "react";
@@ -120,7 +121,10 @@ const Input: React.FC<InputProps> = ({
             onBlur={handleBlur}
             placeholder={placeholder}
             readOnly={readonly}
-            className={`text-gray-900 text-sm rounded-lg focus:ring-0 block w-full px-5 outline-none resize-none ${inputClassName}`}
+            className={cn(
+              "text-gray-900 text-sm rounded-lg focus:ring-0 block w-full px-5 outline-none resize-none",
+              inputClassName
+            )}
           />
         ) : (
           <Field

@@ -82,7 +82,7 @@ const JobCard: React.FC<Prop> = ({ job, selected, onClick }) => {
       </button>
       {/* MOBILE CARD */}
       <Link
-        href={`/jobs/${job.id}`}
+        href={`/candidate/dashboard/jobs/${job.id}`}
         className={cn(
           "group relative w-full rounded-[11px] border bg-white p-4 text-left transition-all block lg:hidden",
           selected

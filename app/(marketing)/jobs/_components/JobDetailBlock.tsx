@@ -15,6 +15,7 @@ import {
   Sparkles,
   User,
 } from "lucide-react";
+import Link from "next/link";
 import { useParams } from "next/navigation";
 
 export default function JobDetailBlock() {
@@ -62,10 +63,14 @@ export default function JobDetailBlock() {
               </Avatar>
             </span>
           </div>
-
-          <Button className={cn("p-5 lg:hidden")} onClick={handleApply}>
-            <span>Apply Now</span>
-          </Button>
+          <Link href={`/candidate/dashboard/job/${job.id}`}>
+            <Button
+              className={cn("p-5 lg:hidden")}
+              // onClick={handleApply}
+            >
+              <span>Apply Now</span>
+            </Button>
+          </Link>
         </div>
 
         <h1 className="mt-5 text-[22px] font-bold tracking-tight text-slate-900">
@@ -167,13 +172,15 @@ export default function JobDetailBlock() {
 
       {/* Apply */}
       <div className="border-t border-slate-100 px-7 py-5 lg:hidden">
-        <Button
-          onClick={handleApply}
-          className="h-11 w-full rounded-lg bg-blue-600 text-sm font-semibold shadow-[0_5px_12px_rgba(37,99,235,0.2)] hover:bg-blue-700"
-        >
-          Apply Now
-          <ArrowRight />
-        </Button>
+        <Link href={`/candidate/dashboard/job/${job.id}`}>
+          <Button
+            // onClick={handleApply}
+            className="h-11 w-full rounded-lg bg-blue-600 text-sm font-semibold shadow-[0_5px_12px_rgba(37,99,235,0.2)] hover:bg-blue-700"
+          >
+            Apply Now
+            <ArrowRight />
+          </Button>
+        </Link>
 
         <p className="mt-3 text-center text-[10px] text-slate-400">
           Estimated application time: 5 minutes

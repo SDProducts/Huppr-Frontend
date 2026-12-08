@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import { ErrorMessage, useField } from "formik";
 import { X } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
@@ -10,6 +11,7 @@ interface TagsInputProps {
   placeholder?: string;
   maxTags?: number;
   className?: string;
+  inputClassName?: string;
 }
 
 export default function TagsInput({
@@ -18,6 +20,7 @@ export default function TagsInput({
   placeholder = "Type and press Enter...",
   maxTags = 10,
   className = "",
+  inputClassName,
 }: TagsInputProps) {
   const [field, meta, helpers] = useField<string[]>(name);
   const { value = [] } = field;
@@ -95,7 +98,10 @@ export default function TagsInput({
         onChange={(e) => setInputValue(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={placeholder || ""}
-        className="flex-1 w-full min-w-30 mt-4 bg-transparent border border-gray-200 rounded-md p-3 outline-none text-black placeholder-zinc-500 text-sm"
+        className={cn(
+          "flex-1 w-full min-w-30 mt-4 bg-transparent border border-gray-200 rounded-md p-3 outline-none text-black placeholder-zinc-500 text-sm",
+          inputClassName
+        )}
         disabled={value.length >= maxTags}
       />
       <ErrorMessage

@@ -1,7 +1,11 @@
+import { useModal } from "@/context/modal.state";
+import { modalServices } from "@/data/modal.actions";
 import api from "@/lib/axios.config";
 import { JobDetailResponse } from "@/types/job_by_id";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
+import Cookies from "js-cookie";
+import { useEffect } from "react";
 import toast from "react-hot-toast";
 
 export const useGetJobs = (filters: JobsFilters = {}) => {
@@ -78,6 +82,83 @@ export const useApplyForJob = (jobId: string) => {
     },
     onError: (error: AxiosError<ApiError>) => {
       // Check if this is an Axios error with response data
+      console.log(error);
+      if (error.response) {
+        const errorData = error.response.data;
+        if (errorData.message) {
+          const messages = errorData.message;
+          if (typeof messages === "string") {
+            toast.error(messages);
+          } else {
+            for (let index = 0; index < messages.length; index++) {
+              const errorMsg = messages[index];
+              toast.error(errorMsg);
+            }
+          }
+        }
+      } else {
+        toast.error("Failed");
+      }
+    },
+  });
+};
+
+export const useGetMyProfile = () => {
+  const modal = useModal();
+  const token = Cookies.get("access_token");
+  const response = useQuery<CandidateProfile>({
+    queryKey: ["my-profile"],
+    queryFn: async () => {
+      const res = await api.get("/candidate/profile/");
+      return res.data;
+    },
+    enabled: !!token,
+  });
+  useEffect(() => {
+    if (response.data) {
+      if (response.data.progressPercent < 100 && !modal.isOpen) {
+        const sections = response.data.sections;
+        if (!sections.personal) {
+          modalServices.setUpProfileStep1();
+        } else if (!sections.summary) {
+          modalServices.setUpProfileStep2();
+        } else if (!sections.preferredTitles) {
+          modalServices.setUpProfileStep3();
+        } else if (!sections.experience) {
+          modalServices.setUpProfileStep4();
+        } else if (!sections.education) {
+          modalServices.setUpProfileStep5();
+        } else if (!sections.skills) {
+          modalServices.setUpProfileStep6();
+        } else if (!sections.certifications) {
+          modalServices.setUpProfileStep7();
+        }
+      }
+    }
+  }, [modal, response.data]);
+
+  return response;
+};
+
+export const usePatchMyProfile = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (payload: PatchMyProfilePayload) => {
+      toast.loading("Saving", { id: "loading" });
+      const response = await api.patch(`/candidate/profile`, payload);
+      return response.data;
+    },
+    onSuccess: () => {
+      // Refetch relevant data if needed
+      queryClient.invalidateQueries({
+        queryKey: ["my-profile"],
+      });
+      toast.dismiss("loading");
+      toast.success("Saved changes");
+    },
+    onError: (error: AxiosError<ApiError>) => {
+      // Check if this is an Axios error with response data
+      toast.dismiss("loading");
       console.log(error);
       if (error.response) {
         const errorData = error.response.data;

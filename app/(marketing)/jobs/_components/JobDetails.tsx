@@ -167,7 +167,7 @@ const JobDetails: React.FC<Prop> = ({ jobId }) => {
 
       {/* Apply */}
       <div className="border-t border-slate-100 px-7 py-5">
-        <Link href={`/jobs/${job.id}`}>
+        <Link href={`/candidate/dashboard/jobs/${job.id}`}>
           <Button className="h-11 w-full rounded-lg bg-blue-600 text-sm font-semibold shadow-[0_5px_12px_rgba(37,99,235,0.2)] hover:bg-blue-700">
             Apply Now
             <ArrowRight />

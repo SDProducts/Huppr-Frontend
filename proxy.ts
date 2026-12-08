@@ -24,13 +24,18 @@ export function proxy(request: NextRequest) {
   const loginURL = new URL("/auth/login", request.url);
   const landingURL = new URL("/", request.url);
   const dashboardURL = new URL("/dashboard", request.url);
+  const candidateDashboardURL = new URL("/candidate/dashboard", request.url);
   const onboardingURL = new URL("/onboarding", request.url);
-  const protectedRoutes = ["/dashboard"];
+  const protectedRoutes = ["/dashboard", "/candidate/dashboard"];
   const onboardingRoute = "/onboarding";
+  const candidateRoute = "/candidate/dashboard";
+  const employerRoute = "/dashboard";
   const isProtectedRoute = protectedRoutes.some((route) =>
     pathname.startsWith(route)
   );
   const isOnboardingRoute = pathname.startsWith(onboardingRoute);
+  const isCandiddateRoute = pathname.startsWith(candidateRoute);
+  const isEmployerRoute = pathname.startsWith(employerRoute);
 
   // If trying to access auth route while logged in - redirect to dashboard
   if (token && isAuthRoute) {
@@ -43,8 +48,11 @@ export function proxy(request: NextRequest) {
   }
 
   if (token && isProtectedRoute) {
-    if (!onboarding_complete) {
-      // return NextResponse.redirect(onboardingURL);
+    if (isCandiddateRoute && user_role !== "job_seeker") {
+      return NextResponse.redirect(dashboardURL);
+    }
+    if (isEmployerRoute && user_role !== "employer") {
+      return NextResponse.redirect(candidateDashboardURL);
     }
   }
   if (!token && isOnboardingRoute) {

@@ -48,7 +48,6 @@
 
 import axios from "axios";
 import Cookies from "js-cookie";
-import toast from "react-hot-toast";
 
 export const baseURL = "https://sterling-liard.vercel.app/api/v1/";
 
@@ -154,7 +153,7 @@ api.interceptors.response.use(
 );
 
 function handleLogout() {
-  toast.error("User session timed out");
+  // toast.error("User session timed out");
   Cookies.remove("access_token");
   Cookies.remove("refresh_token");
   Cookies.remove("user_role");

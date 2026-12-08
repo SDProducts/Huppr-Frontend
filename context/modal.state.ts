@@ -25,7 +25,19 @@ export const useModal = create<ModalState>((set) => ({
       bgColor: content.bgColor || "bg-white",
       headerColor: content.headerColor || "bg-transparent",
     }),
-  openStrong: (content) => set({ isOpen: true, isCloseable: false, content }),
+  openStrong: (content) =>
+    set({
+      isOpen: true,
+      isCloseable: false,
+      content: content.content,
+      isTransModal: false,
+      title: content.title,
+      header: content.header,
+      goBack: content.goBack,
+      size: content.size || "w-full sm:w-sm",
+      bgColor: content.bgColor || "bg-white",
+      headerColor: content.headerColor || "bg-transparent",
+    }),
   openTransModal: (content) =>
     set({ isOpen: true, isTransModal: true, content }),
   close: () =>
