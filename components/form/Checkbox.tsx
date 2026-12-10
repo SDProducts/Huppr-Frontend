@@ -193,7 +193,7 @@ const Checkbox: React.FC<CheckboxProps> = ({
               <label
                 key={option.value}
                 className={`flex items-center justify-between rounded-md border border-primary/5 ${
-                  size === "xs" && "p.1.5"
+                  size === "xs" && "p-1.5"
                 } ${size === "sm" && "p-3"} cursor-pointer transition-all 
                 ${
                   isSelected ? (!hasError ? "bg-primary/5" : " bg-red-100") : ""

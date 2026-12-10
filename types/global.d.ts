@@ -1017,8 +1017,8 @@ interface CandidateProfile {
     experience: CandidateExperienceForPatchMyProfilePayload[];
     education: CandidateEducationForPatchMyProfilePayload[];
     skills: SkillForPatchMyProfilePayload[];
-    certifications: CertificationForPatchMyProfilePayload[];
-    languages?: SkillForPatchMyProfilePayload[];
+    certifications: Certification[];
+    languages?: LanguagesForPatchMyProfilePayload[];
     preferences?: {
       employmentTypes: string[];
       workArrangements: string[];
@@ -1086,7 +1086,19 @@ interface SkillForPatchMyProfilePayload {
   name: string;
   proficiency: SkillProficiency;
 }
+interface LanguagesForPatchMyProfilePayload {
+  name: string;
+  proficiency: string;
+}
 interface CertificationForPatchMyProfilePayload {
+  name?: string;
+  issuer?: string;
+  credentialId?: string;
+  credentialUrl?: string;
+  issueDate?: string;
+  expiryDate?: string;
+}
+interface Certification {
   name: string;
   issuer: string;
   credentialId: string;
@@ -1107,7 +1119,7 @@ interface PatchMyProfilePayload {
   education?: CandidateEducationForPatchMyProfilePayload[];
   skills?: SkillForPatchMyProfilePayload[];
   certifications?: CertificationForPatchMyProfilePayload[];
-  languages?: SkillForPatchMyProfilePayload[];
+  languages?: LanguagesForPatchMyProfilePayload[];
   preferences?: {
     employmentTypes: string[];
     workArrangements: string[];
@@ -1125,4 +1137,8 @@ interface PatchMyProfilePayload {
     portfolio: string;
   };
   completed?: boolean;
+}
+interface PatchMyProfileFiles {
+  kind: string;
+  file?: File;
 }

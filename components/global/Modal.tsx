@@ -74,7 +74,7 @@ const Modal = () => {
             </div>
           )}
         </div>
-        <div className={`max-h-[70vh] overflow-y-auto scrollbar-hide p-2`}>
+        <div className={`max-h-[80vh] overflow-y-auto scrollbar-hide p-2`}>
           {content}
         </div>
       </div>

@@ -40,7 +40,7 @@ export default function Step2() {
     <div className="p-4 space-y-12">
       <div className="space-y-1">
         <div className="flex justify-between items-center">
-          <div className="">Step 2 of 11</div>
+          <div className="">Step 2 of 10</div>
           <div className="text-primary">{data?.progressPercent || 0}%</div>
         </div>
         <Progress

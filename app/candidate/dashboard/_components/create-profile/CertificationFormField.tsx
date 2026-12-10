@@ -9,28 +9,19 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
-export interface Certification {
-  name: string;
-  issuer: string;
-  credentialId: string;
-  credentialUrl: string;
-  issueDate: string;
-  expiryDate: string;
-}
-
 interface CertificationsFormFieldProps {
   name: string;
   disabled?: boolean;
   className?: string;
 }
 
-const createCertification = (): Certification => ({
-  name: "",
-  issuer: "",
-  credentialId: "",
-  credentialUrl: "",
-  issueDate: "",
-  expiryDate: "",
+const createCertification = (): CertificationForPatchMyProfilePayload => ({
+  name: undefined,
+  issuer: undefined,
+  credentialId: undefined,
+  credentialUrl: undefined,
+  issueDate: undefined,
+  expiryDate: undefined,
 });
 
 function formatDate(value: string) {
@@ -47,7 +38,7 @@ function formatDate(value: string) {
 }
 
 interface CertificationCardProps {
-  certification: Certification;
+  certification: CertificationForPatchMyProfilePayload;
   index: number;
   name: string;
   expanded: boolean;
@@ -242,7 +233,8 @@ export function CertificationsFormField({
 }: CertificationsFormFieldProps) {
   const [field] = useField<CertificationForPatchMyProfilePayload[]>(name);
 
-  const certifications: Certification[] = field.value ?? [];
+  const certifications: CertificationForPatchMyProfilePayload[] =
+    field.value ?? [];
 
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
@@ -252,12 +244,10 @@ export function CertificationsFormField({
         {({ push, remove }) => (
           <>
             {/* Heading */}
-            <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
-                <h3 className="text-sm font-bold text-slate-900">
-                  Certifications
-                </h3>
-                <p className="mt-1 text-[11px] text-slate-400">
+                <h3 className="font-bold text-slate-900">Certifications</h3>
+                <p className="text-[11px] text-slate-400">
                   Cloud architecture and specialized AI certifications.
                 </p>
               </div>
@@ -270,10 +260,10 @@ export function CertificationsFormField({
                   push(createCertification());
                   setExpandedIndex(certifications.length);
                 }}
-                className="h-9 rounded-xl border-slate-200 px-3 text-xs font-semibold"
+                className="rounded-md p-4.5 text-xs font-semibold"
               >
-                <Plus className="mr-1 h-3.5 w-3.5" />
-                Add Certification
+                <Plus className="size-3.5" />
+                Add Certifications
               </Button>
             </div>
 

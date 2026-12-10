@@ -132,6 +132,12 @@ export const useGetMyProfile = () => {
           modalServices.setUpProfileStep6();
         } else if (!sections.certifications) {
           modalServices.setUpProfileStep7();
+        } else if (!sections.preferences) {
+          modalServices.setUpProfileStep8();
+        } else if (!sections.links) {
+          modalServices.setUpProfileStep9();
+        } else if (!sections.cv) {
+          modalServices.setUpProfileStep10();
         }
       }
     }
@@ -152,6 +158,68 @@ export const usePatchMyProfile = () => {
       // Refetch relevant data if needed
       queryClient.invalidateQueries({
         queryKey: ["my-profile"],
+      });
+      toast.dismiss("loading");
+      toast.success("Saved changes");
+    },
+    onError: (error: AxiosError<ApiError>) => {
+      // Check if this is an Axios error with response data
+      toast.dismiss("loading");
+      console.log(error);
+      if (error.response) {
+        const errorData = error.response.data;
+        if (errorData.message) {
+          const messages = errorData.message;
+          if (typeof messages === "string") {
+            toast.error(messages);
+          } else {
+            for (let index = 0; index < messages.length; index++) {
+              const errorMsg = messages[index];
+              toast.error(errorMsg);
+            }
+          }
+        }
+      } else {
+        toast.error("Failed");
+      }
+    },
+  });
+};
+
+export const useGetMyProfileFiles = (kind: string) => {
+  const token = Cookies.get("access_token");
+  return useQuery<CandidateProfile>({
+    queryKey: ["my-profile-files", kind],
+    queryFn: async () => {
+      const res = await api.get(`/candidate/profile/files/${kind}`);
+      return res.data;
+    },
+    enabled: !!token,
+  });
+};
+
+export const usePatchMyProfileFiles = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (payload: PatchMyProfileFiles) => {
+      toast.loading("Saving", { id: "loading" });
+      const response = await api.post(
+        `/candidate/profile/${payload.kind}`,
+        {
+          file: payload.file,
+        },
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        }
+      );
+      return response.data;
+    },
+    onSuccess: () => {
+      // Refetch relevant data if needed
+      queryClient.invalidateQueries({
+        queryKey: ["my-profile-files"],
       });
       toast.dismiss("loading");
       toast.success("Saved changes");
