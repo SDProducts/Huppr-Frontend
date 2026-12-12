@@ -23,7 +23,7 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 import { useGetMyDetails, useLogout } from "@/hooks/auth/useAuth";
-import { cn, getInitials } from "@/lib/utils";
+import { cn, getInitials, labelCase } from "@/lib/utils";
 import Image from "next/image";
 
 export default function Header() {
@@ -34,14 +34,26 @@ export default function Header() {
     {
       name: "Profile",
       icon: UserCircle,
-      path: "/profile",
-      access: ["job_seeker", "employer", "employee"],
+      path: "/dashboard/profile",
+      access: ["employer"],
+    },
+    {
+      name: "Profile",
+      icon: UserCircle,
+      path: "/candidate/dashboard/profile",
+      access: ["job_seeker"],
     },
     {
       name: "Dashboard",
       icon: LayoutTemplate,
       path: "/dashboard",
       access: ["employer", "employee"],
+    },
+    {
+      name: "Dashboard",
+      icon: LayoutTemplate,
+      path: "/candidate/dashboard",
+      access: ["job_seeker"],
     },
     {
       name: "Settings",
@@ -114,12 +126,32 @@ export default function Header() {
                     <Avatar className={cn("mr-1.5")} size="sm">
                       <AvatarImage src={userData?.id} alt={userData?.id} />
                       <AvatarFallback className={cn("text-[9px]!")}>
-                        {getInitials(userData?.organizationName || "")}
+                        {getInitials(
+                          userData?.organizationName || userData.email
+                        )}
                       </AvatarFallback>
                     </Avatar>
-                    <span>{userData?.organizationName}</span>
+                    <span>{userData?.organizationName || userData.email}</span>
                   </NavigationMenuTrigger>
                   <NavigationMenuContent className={cn("min-h-50 min-w-65")}>
+                    <div className="bg-slate-100 rounded-md h-45 flex flex-col gap-2 justify-center items-center">
+                      <Avatar
+                        className={cn("border-3 border-white size-15!")}
+                        size="lg"
+                      >
+                        <AvatarImage src={userData?.id} alt={userData?.id} />
+                        <AvatarFallback>
+                          {getInitials(userData?.email || "")}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="text-center">
+                        <div className="text-sm">{userData.email}</div>
+                        <div className="text-xs">
+                          {labelCase(userData.roles[0])}
+                        </div>
+                      </div>
+                    </div>
+
                     <div className="p-4 divide-y divide-gray-100 text-sm">
                       {PROFILE_MENU_ITEMS.map((item, i) => {
                         if (
@@ -173,19 +205,95 @@ export default function Header() {
           </NavigationMenu>
           {/* </div> */}
           {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition"
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          <div className="flex md:hidden">
+            {userData && (
+              <NavigationMenu>
+                <NavigationMenuList>
+                  <NavigationMenuItem className={cn("cursor-pointer!")}>
+                    <NavigationMenuTrigger
+                      className={cn(
+                        "cursor-pointer h-10 rounded-2xl focus:bg-primary/10 font-semibold p-0!"
+                      )}
+                    >
+                      <Avatar className={cn("")}>
+                        <AvatarImage src={userData?.id} alt={userData?.id} />
+                        <AvatarFallback>
+                          {getInitials(userData?.email || "")}
+                        </AvatarFallback>
+                      </Avatar>
+                    </NavigationMenuTrigger>
+                    <NavigationMenuContent className={cn("min-h-50 min-w-65")}>
+                      <div className="bg-gray-100 rounded-md h-45 flex flex-col gap-2 justify-center items-center">
+                        <Avatar
+                          className={cn("border-3 border-white size-15!")}
+                          size="lg"
+                        >
+                          <AvatarImage src={userData?.id} alt={userData?.id} />
+                          <AvatarFallback>
+                            {getInitials(userData?.email || "")}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="text-center">
+                          <div className="text-sm">{userData.email}</div>
+                          <div className="text-xs">
+                            {labelCase(userData.roles[0])}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 divide-y divide-gray-100 text-sm">
+                        {PROFILE_MENU_ITEMS.map((item, i) => {
+                          if (
+                            item.access.some((role) =>
+                              userData.roles.includes(role)
+                            )
+                          ) {
+                            return (
+                              <Link
+                                href={item.path}
+                                className="flex items-center gap-2 p-1.5 text-gray-500 hover:font-semibold focus:font-semibold hover:bg-gray-100 focus:bg-gray-100"
+                                key={i}
+                              >
+                                <item.icon className="size-4" strokeWidth={2} />
+                                <div className="">{item.name}</div>
+                              </Link>
+                            );
+                          }
+                          return null;
+                        })}
+                      </div>
+                      <Button
+                        onClick={signOut}
+                        disabled={isSigningOut}
+                        isLoading={isSigningOut}
+                        loadingLabel="Signing Out"
+                        label="Sign out"
+                        icon={<LogOut className="size-4" />}
+                        className="bg-transparent text-red-500! border border-red-200"
+                      />
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                </NavigationMenuList>
+              </NavigationMenu>
+            )}
+
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition"
+              aria-label="Toggle menu"
+            >
+              {isOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Mobile Navigation */}
       {isOpen && (
-        <div className="md:hidden bg-white border-b border-gray-100 py-4 px-4">
+        <div className="md:hidden bg-white border-b border-gray-100 py-4 px-4 shadow-md">
           <div className="flex flex-col gap-3">
             <Link
               href="/"
@@ -212,64 +320,7 @@ export default function Header() {
               Resources
             </Link>
             <div className="">
-              {userData ? (
-                <NavigationMenu>
-                  <NavigationMenuList>
-                    <NavigationMenuItem className={cn("cursor-pointer!")}>
-                      <NavigationMenuTrigger
-                        className={cn(
-                          "cursor-pointer border border-primary/10 h-10 rounded-2xl focus:bg-primary/10 font-semibold"
-                        )}
-                      >
-                        <Avatar className={cn("mr-1.5")}>
-                          <AvatarImage src={userData?.id} alt={userData?.id} />
-                          <AvatarFallback>
-                            {getInitials(userData?.email || "")}
-                          </AvatarFallback>
-                        </Avatar>
-                        <span>{userData?.email}</span>
-                      </NavigationMenuTrigger>
-                      <NavigationMenuContent
-                        className={cn("min-h-50 min-w-65")}
-                      >
-                        <div className="p-4 divide-y divide-gray-100 text-sm">
-                          {PROFILE_MENU_ITEMS.map((item, i) => {
-                            if (
-                              item.access.some((role) =>
-                                userData.roles.includes(role)
-                              )
-                            ) {
-                              return (
-                                <Link
-                                  href={item.path}
-                                  className="flex items-center gap-2 p-1.5 text-gray-500 hover:font-semibold focus:font-semibold hover:bg-gray-100 focus:bg-gray-100"
-                                  key={i}
-                                >
-                                  <item.icon
-                                    className="size-4"
-                                    strokeWidth={2}
-                                  />
-                                  <div className="">{item.name}</div>
-                                </Link>
-                              );
-                            }
-                            return null;
-                          })}
-                        </div>
-                        <Button
-                          onClick={signOut}
-                          disabled={isSigningOut}
-                          isLoading={isSigningOut}
-                          loadingLabel="Signing Out"
-                          label="Sign out"
-                          icon={<LogOut className="size-4" />}
-                          className="bg-transparent text-red-500! border border-red-200"
-                        />
-                      </NavigationMenuContent>
-                    </NavigationMenuItem>
-                  </NavigationMenuList>
-                </NavigationMenu>
-              ) : (
+              {!userData && (
                 <div className="grid grid-cols-2 mt-5">
                   <Link
                     className="ml-2 px-4 py-2 text-sm text-center font-semibold transition"

@@ -1,6 +1,7 @@
 import { Wix } from "@/app/fonts";
 import Modal from "@/components/global/Modal";
 import { QCProvider } from "@/components/global/QueryClientProvider";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Toaster } from "react-hot-toast";
@@ -54,7 +55,7 @@ export default function RootLayout({
           />
 
           <Modal />
-          {children}
+          <TooltipProvider>{children}</TooltipProvider>
         </body>
       </QCProvider>
     </html>

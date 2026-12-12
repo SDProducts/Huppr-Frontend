@@ -25,6 +25,7 @@ import {
   LineChart,
   LockKeyhole,
   LogIn,
+  LucideIcon,
   MessageCircleMore,
   Plug,
   Rocket,
@@ -39,9 +40,14 @@ import {
   Users2,
 } from "lucide-react";
 export const token = Cookies.get("access_token");
-
+interface NavLink {
+  label: string;
+  icon: LucideIcon;
+  path: string;
+  subMenu?: { label: string; path: string }[];
+}
 class Navigation {
-  workspace = [
+  workspace: NavLink[] = [
     {
       label: "Overview",
       icon: LayoutTemplate,
@@ -51,6 +57,16 @@ class Navigation {
       label: "Departments",
       icon: Layers,
       path: "/dashboard/departments",
+      subMenu: [
+        {
+          label: "Roles",
+          path: "/dashboard/roles",
+        },
+        {
+          label: "Teams",
+          path: "/dashboard/teams",
+        },
+      ],
     },
     {
       label: "Jobs",
@@ -98,7 +114,7 @@ class Navigation {
       path: "/dashboard/documents",
     },
   ];
-  system = [
+  system: NavLink[] = [
     {
       label: " report",
       icon: BarChartBig,

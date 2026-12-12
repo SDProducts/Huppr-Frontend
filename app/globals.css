@@ -133,7 +133,9 @@
     --sidebar-accent: #eef4ff;
     --sidebar-accent-foreground: #111827;
 
-    --sidebar-border: #dbe4f5;
+    /* --sidebar-border: #dbe4f5; */
+    --sidebar-border: oklch(0.922 0.005 34.3);
+
     --sidebar-ring: #1a3ef0;
 }
 
